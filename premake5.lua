@@ -22,7 +22,7 @@ MOON_ASSET_OUTPUT_DIR = localBinLocation
 project "*"
     group "Dependencies"
         include "Dependencies/MoonCore" -- Core
-    group {}
+    group ""
 
 project "MoonAsset"
     kind "SharedLib"

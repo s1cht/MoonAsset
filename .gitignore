@@ -1,0 +1,18 @@
+# Directories
+.vs
+bin
+bin-int
+
+# Files
+**.vcxproj
+**.vcxproj.user
+**.vcxproj.filters
+**.sln
+**.slnx
+**.cap
+**.cd
+*Makefile
+/Misc/BuildDXC/Testing/Temporary
+/Misc/BuildSPIRV-Tools/Testing/Temporary
+/vendor/DXCSln
+/Tests/CoreTest/Logs
