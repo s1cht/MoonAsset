@@ -42,17 +42,17 @@ project "MoonAsset"
     files 
     {
         -- Include
-        --"Include/**.h",
-        --"Include/**.hpp",
-        --"Include/**.cppm",
-        --"Include/**.inl",
+        "Include/**.h",
+        "Include/**.hpp",
+        "Include/**.cppm",
+        "Include/**.inl",
         
         -- Source
-        --"Source/**.h",
-        --"Source/**.hpp",
-        --"Source/**.inl",
-        --"Source/**.cpp",
-        --"Source/**.cppm"
+        "Source/**.h",
+        "Source/**.hpp",
+        "Source/**.inl",
+        "Source/**.cpp",
+        "Source/**.cppm"
     }
 
     uses { "Core" }
@@ -65,7 +65,7 @@ project "MoonAsset"
 
     defines 
     {
-        "MOON_LIBRARY_BUILD", 
+        "MOON_ASSET_BUILD", 
         "_WINDLL",
     }
 
@@ -91,13 +91,13 @@ project "MoonAsset"
         --buildoptions { "-fmodules-ts", "-fimplicit-modules", "-fimplicit-module-maps" }
 
     -- Option configurations
-    filter { "options:buildImport=true or yes" }
-        files {
+    filter { "options:buildImport=false or no" }
+        removefiles {
             -- Include
-            "Include/Importers/**.h",
-            "Include/Importers/**.hpp",
-            "Include/Importers/**.cppm",
-            "Include/Importers/**.inl",
+            "Include/MoonAsset/Importers/**.h",
+            "Include/MoonAsset/Importers/**.hpp",
+            "Include/MoonAsset/Importers/**.cppm",
+            "Include/MoonAsset/Importers/**.inl",
             
             -- Source
             "Source/Importers/**.h",
