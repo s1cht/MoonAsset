@@ -19,10 +19,13 @@ if (outputInterDirectory ~= nil) then localBinIntLocation = outputInterDirectory
 
 MOON_ASSET_OUTPUT_DIR = localBinLocation
 
+local g = premake.api.scope.group
+local name = g and g.name or ""
+
 project "*"
     group "Dependencies"
         include "Dependencies/MoonCore" -- Core
-    group ""
+    group (name)
 
 project "MoonAsset"
     kind "SharedLib"
