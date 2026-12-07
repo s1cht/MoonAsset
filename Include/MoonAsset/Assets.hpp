@@ -2,9 +2,10 @@
 #include <MoonCore/Core.hpp>
 #include <MoonCore/Utility/Version.hpp>
 #include <MoonCore/Containers/FixedArray.hpp>
+#include <MoonCore/Filesystem/Path.hpp>
 
 #if defined(COMPILER_MSVC)
-#   define MA_IMPORT_LIBRARY __declspec(dllexport)
+#   define MA_IMPORT_LIBRARY __declspec(dllimport)
 #   define MA_EXPORT_LIBRARY __declspec(dllexport)
 #endif
 
@@ -21,9 +22,11 @@ namespace MA
 
     struct AssetMetadata
     {
-        AssetTypeId Type;
         AssetId     Id;
+        AssetTypeId Type;
     };
+    
+    constexpr MC::StringView AssetFormat = TEXT(".meas");
 
-    MAAPI MOON_NODISCARD MC::Utility::Nullable<AssetMetadata> ReadAssetMetadata(const MC::StringView& path) noexcept;
+    MAAPI MOON_NODISCARD MC::Utility::Nullable<AssetMetadata> ReadAssetMetadata(const MC::Filesystem::Path& path) noexcept;
 }

@@ -3,6 +3,8 @@
 #include <MoonCore/Filesystem/File.hpp>
 #include <MoonCore/Logging/Logger.hpp>
 
+#include "MoonCore/Filesystem/Path.hpp"
+
 namespace MA
 {
     enum class ValidationError : u8
@@ -35,7 +37,7 @@ namespace MA
         return ValidationError::Success;
     }
 
-    MC::Utility::Nullable<AssetMetadata> ReadAssetMetadata(const MC::StringView& path) noexcept
+    MC::Utility::Nullable<AssetMetadata> ReadAssetMetadata(const MC::Filesystem::Path& path) noexcept
     {
         MC::Filesystem::File assetFile(path, MC::Filesystem::Enums::ReadMode::Read);
         if (!assetFile.IsOpened()) return MC::Utility::Null;
@@ -57,6 +59,6 @@ namespace MA
             return MC::Utility::Null;
         }
 
-        return AssetMetadata{ .Type = header.TypeId, .Id = header.AssetId };
+        return AssetMetadata{ .Id = header.AssetId, .Type = header.TypeId };
     }
 }
